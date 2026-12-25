@@ -3,7 +3,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Divine Haven',
-  description: 'Showcasing innovation, engineering, and creative solutions',
+  description: 'A cozy family hub',
 }
 
 export default function RootLayout({

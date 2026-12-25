@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #ffffff;
+  --background: #fef7f7;
+  --foreground: #1f2937;
+  --pixel-size: 4px;
 }
 
 body {
@@ -15,10 +16,104 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  
+  /* 8-bit pixel art borders */
+  .pixel-border {
+    border: 3px solid;
+    border-image: repeating-linear-gradient(
+      0deg,
+      #ffb3d9 0,
+      #ffb3d9 var(--pixel-size),
+      #ff99cc var(--pixel-size),
+      #ff99cc calc(var(--pixel-size) * 2),
+      #ffb3d9 calc(var(--pixel-size) * 2),
+      #ffb3d9 calc(var(--pixel-size) * 3),
+      #ff99cc calc(var(--pixel-size) * 3),
+      #ff99cc calc(var(--pixel-size) * 4)
+    ) 3;
+    image-rendering: pixelated;
+  }
+  
+  .pixel-border-purple {
+    border: 3px solid;
+    border-image: repeating-linear-gradient(
+      0deg,
+      #d9b3ff 0,
+      #d9b3ff var(--pixel-size),
+      #cc99ff var(--pixel-size),
+      #cc99ff calc(var(--pixel-size) * 2),
+      #d9b3ff calc(var(--pixel-size) * 2),
+      #d9b3ff calc(var(--pixel-size) * 3),
+      #cc99ff calc(var(--pixel-size) * 3),
+      #cc99ff calc(var(--pixel-size) * 4)
+    ) 3;
+    image-rendering: pixelated;
+  }
+  
+  .pixel-border-blue {
+    border: 3px solid;
+    border-image: repeating-linear-gradient(
+      0deg,
+      #b3d9ff 0,
+      #b3d9ff var(--pixel-size),
+      #99ccff var(--pixel-size),
+      #99ccff calc(var(--pixel-size) * 2),
+      #b3d9ff calc(var(--pixel-size) * 2),
+      #b3d9ff calc(var(--pixel-size) * 3),
+      #99ccff calc(var(--pixel-size) * 3),
+      #99ccff calc(var(--pixel-size) * 4)
+    ) 3;
+    image-rendering: pixelated;
+  }
+  
+  /* Pixelated background pattern */
+  .pixel-bg {
+    background-image: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent var(--pixel-size),
+        rgba(255, 182, 193, 0.1) var(--pixel-size),
+        rgba(255, 182, 193, 0.1) calc(var(--pixel-size) * 2)
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent var(--pixel-size),
+        rgba(221, 160, 221, 0.1) var(--pixel-size),
+        rgba(221, 160, 221, 0.1) calc(var(--pixel-size) * 2)
+      );
+    image-rendering: pixelated;
+  }
+  
+  /* 8-bit style button */
+  .pixel-button {
+    border: 3px solid #333;
+    box-shadow: 
+      inset -2px -2px 0px #666,
+      inset 2px 2px 0px #fff;
+    image-rendering: pixelated;
+    transition: all 0.1s;
+  }
+  
+  .pixel-button:hover {
+    box-shadow: 
+      inset -1px -1px 0px #666,
+      inset 1px 1px 0px #fff;
+  }
+  
+  .pixel-button:active {
+    box-shadow: 
+      inset 2px 2px 0px #666,
+      inset -2px -2px 0px #fff;
   }
 }
